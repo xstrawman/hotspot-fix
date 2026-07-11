@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep WiFi hotspot alive when screen is off
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/hotspot-keepalive
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
